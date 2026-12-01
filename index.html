@@ -139,7 +139,14 @@
     <section id="poster-section">
       <h2>6. Week 10 Poster</h2>
       <p>Our poster submitted in early Week 10.</p>
-      <div id="poster" class="placeholder">Week 10 poster: not uploaded yet. Upload a file containing "poster" in its name to the docs folder.</div>
+      <div id="poster" class="block">
+        <figure class="photo" style="max-width: 820px; margin: 12px auto;">
+          <a href="ece5-github-site/images/poster.png" target="_blank" rel="noopener noreferrer" title="View full-size Twenty2 poster">
+            <img src="ece5-github-site/images/poster.png" alt="Team Twenty2 Week 10 project poster" loading="lazy" style="width:100%; height:auto; max-height:none; object-fit:contain;">
+          </a>
+          <figcaption>Twenty2 — Week 10 Poster · <a href="ece5-github-site/images/poster.png" target="_blank" rel="noopener noreferrer">View full-size poster</a></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="competition">
@@ -295,7 +302,7 @@
       const finalPhoto = photos.find(f => /final[-_ ]?robot|annotated[-_ ]?robot/i.test(f.name));
       const team = photos.find(f => /team[-_ ]?photo|group[-_ ]?photo|team[-_ ]?picture/i.test(f.name));
       const assembly = photos.filter(f => /assembly|chassis|assembled/i.test(f.name) && f !== finalPhoto && f !== team);
-      const prototypes = photos.filter(f => f !== finalPhoto && f !== team && !assembly.includes(f));
+      const prototypes = photos.filter(f => f !== finalPhoto && f !== team && !assembly.includes(f) && !/poster/i.test(f.name));
       const gallery = byId("gallery"); gallery.replaceChildren();
       prototypes.forEach(file => gallery.append(makePhoto(file)));
       if (!prototypes.length) gallery.textContent = "Prototyping photos: not uploaded yet.";
@@ -327,7 +334,7 @@
         slot.append(ul);
       }
       const poster = data.find(f => /poster/i.test(f.name) && /\.(pdf|pptx?|png|jpe?g)$/i.test(f.name));
-      if (poster) {
+      if (poster && !byId("poster").querySelector("img")) {
         const slot = byId("poster"); slot.classList.remove("placeholder"); slot.replaceChildren();
         slot.append(createLink(poster, "View Week 10 poster: " + poster.name));
       }
