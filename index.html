@@ -64,7 +64,6 @@
     <a href="#competition-videos">Videos</a>
     <a href="#team-picture">Team Photo</a>
     <a href="#reflection-section">Reflection</a>
-    <a href="#challenges">Extra Materials</a>
   </nav>
 
   <main>
@@ -134,13 +133,8 @@
       <p class="small">Speed values are team-reported settings; the exact PWM definition has not been confirmed. Numerical PID gains are tuning recommendations pending confirmation against the competition settings. For Frequency Sweep, the team reported using a small nonzero integral gain; its exact value was not recorded. In the uploaded starter-based code, gains are scaled from the potentiometer readings (P × 1, I × 0.001, D × 0.01).</p>
     </section>
 
-    <section id="modifications">
-      <h2>5. Code Modifications (Optional)</h2>
-      <p id="modification-text" class="muted">If we modify the starter code, we will describe our changes and reasons here. The complete source files are linked near the bottom of this page.</p>
-    </section>
-
     <section id="poster-section">
-      <h2>6. Week 10 Poster</h2>
+      <h2>5. Week 10 Poster</h2>
       <p>Our poster submitted in early Week 10.</p>
       <div id="poster" class="block">
         <figure class="photo" style="max-width: 820px; margin: 12px auto;">
@@ -153,30 +147,31 @@
     </section>
 
     <section id="competition">
-      <h2>7. Competition Scores and Rankings</h2>
-      <p>Our competition rankings are shown below. Times, distance and loop count will be added when confirmed.</p>
+      <h2>6. Competition Scores and Rankings</h2>
+      <p>Our final competition results and rankings are shown below.</p>
       <div class="scroll"><table>
         <thead><tr><th>Track</th><th>Distance</th><th>Time</th><th>Number of Loops</th><th>Rank</th></tr></thead>
         <tbody id="competition-results">
-          <tr><td>Drag Race</td><td>—</td><td>TBD</td><td>—</td><td>12th</td></tr>
-          <tr><td>Freq Sweep</td><td>TBD</td><td>TBD</td><td>—</td><td>3rd</td></tr>
-          <tr><td>Loop</td><td>—</td><td>—</td><td>TBD</td><td>7th</td></tr>
+          <tr><td>Drag Race</td><td>—</td><td>18.84 s</td><td>—</td><td>12th</td></tr>
+          <tr><td>Freq Sweep</td><td>6.25</td><td>1 min 2 s</td><td>—</td><td>3rd</td></tr>
+          <tr><td>Loop</td><td>—</td><td>—</td><td>15.29</td><td>7th</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <section id="competition-videos">
-      <h2>8. Competition Videos</h2>
-      <p>Watch our robot on the Drag Race and Loop tracks, along with an additional line-following video.</p>
+      <h2>7. Competition Videos</h2>
+      <p>Watch our robot compete on all three tracks, along with an additional line-following video.</p>
       <div id="videos" class="two">
         <div class="block"><h3>Drag Race</h3><video controls playsinline preload="metadata" aria-label="Drag Race"><source src="ece5-github-site/videos/drag_race.mp4" type="video/mp4"></video><p class="small"><a href="ece5-github-site/videos/drag_race.mp4">Open video directly</a></p></div>
+        <div class="block"><h3>Frequency Sweep</h3><video controls playsinline preload="metadata" aria-label="Frequency Sweep"><source src="ece5-github-site/videos/Freq%20Sweep.mp4" type="video/mp4"></video><p class="small"><a href="ece5-github-site/videos/Freq%20Sweep.mp4">Open video directly</a></p></div>
         <div class="block"><h3>Loop Race</h3><video controls playsinline preload="metadata" aria-label="Loop Race"><source src="ece5-github-site/videos/loop_race.mp4" type="video/mp4"></video><p class="small"><a href="ece5-github-site/videos/loop_race.mp4">Open video directly</a></p></div>
         <div class="block"><h3>Additional loop line-following video</h3><video controls playsinline preload="metadata" aria-label="Additional loop line-following video"><source src="ece5-github-site/videos/robot_following_a_loop.mp4" type="video/mp4"></video><p class="small"><a href="ece5-github-site/videos/robot_following_a_loop.mp4">Open video directly</a></p></div>
       </div>
     </section>
 
     <section id="team-picture">
-      <h2>9. Team Picture - Competition Day</h2>
+      <h2>8. Team Picture - Competition Day</h2>
       <p>A photo from competition day that includes <b>all four team members</b>.</p>
       <figure id="team-photo" class="photo" style="max-width:820px;margin:12px auto;">
         <a href="ece5-github-site/images/team_picture.jpg" target="_blank" rel="noopener noreferrer"><img src="ece5-github-site/images/team_picture.jpg" alt="Team Twenty2 competition-day picture" loading="lazy" style="width:100%;height:auto;object-fit:contain;"></a>
@@ -185,70 +180,10 @@
     </section>
 
     <section id="reflection-section">
-      <h2>10. Final Reflection (4-6 Sentences)</h2>
+      <h2>9. Final Reflection (4-6 Sentences)</h2>
       <div id="reflection" class="block"><p>Throughout the week, we reprinted the chassis to make it significantly lighter. However, we wish we had modified the code further and tested the robot on different tracks. Specifically, it would have been helpful to have a drag race setting that allowed the robot to run at maximum speed with a smaller margin for line detection. Besides these improvements, it would have been helpful to change how the robot reacts when it loses the line. For example, it could briefly maintain its previous steering action after losing the line to help navigate acute turns.</p></div>
     </section>
 
-    <section id="accessibility">
-      <h2>11. Website Accessibility</h2>
-      <p>Our public project website: <a href="https://xiaoming12gh.github.io/Twenty2/">https://xiaoming12gh.github.io/Twenty2/</a></p>
-      <p class="small">Before submitting, open this link in an incognito/private window without signing in to GitHub. Check that the website, photos, code links, poster, presentation files, and competition videos are accessible to visitors.</p>
-    </section>
-
-    <!-- EXTRA CONTENT: keep after all required items -->
-    <section id="challenges">
-      <h2>Additional Materials - Challenge 1-4 Presentations</h2>
-      <p>Each challenge has its own presentation. The PPT files appear here after they are uploaded to <code>ece5-github-site/docs/</code>. We can also add matching PDFs for easy viewing.</p>
-      <div class="block">
-        <h3>Challenge 1 - Building the Parts</h3>
-        <p>1A Potentiometers, 1B Photoresistors, 1C Motor Driver, 1D CAD Chassis.</p>
-        <div id="ppt-1"><a href="https://github.com/xiaoming12gh/Twenty2/blob/main/ece5-github-site/docs/Team%20-%20Our%20ECE%205%20Lab%204%20Write%20Up%20Challenge%201A%20-%201C%20and%201D%20CAD%20Only.pptx" target="_blank" rel="noopener">Open Challenge 1 PPT</a></div>
-      </div>
-      <div class="block">
-        <h3>Challenge 2 - Robot Assembly</h3>
-        <p>System integration and hardware testing.</p>
-        <div id="ppt-2" class="placeholder">Challenge 2 PPT: not uploaded yet.</div>
-      </div>
-      <div class="block">
-        <h3>Challenge 3 - Line Following and PID</h3>
-        <p>Sensor calibration and PID controller testing.</p>
-        <div id="ppt-3" class="placeholder">Challenge 3 PPT: not uploaded yet.</div>
-      </div>
-      <div class="block">
-        <h3>Challenge 4 - Competition</h3>
-        <p>Track testing, performance, and final competition.</p>
-        <div id="ppt-4" class="placeholder">Challenge 4 PPT: not uploaded yet.</div>
-      </div>
-      <p class="small"><a href="https://github.com/xiaoming12gh/Twenty2/tree/main/ece5-github-site/docs" target="_blank" rel="noopener">Browse all presentation files</a></p>
-    </section>
-
-    <section id="files">
-      <h2>Additional Materials - Source Code</h2>
-      <p>Our Arduino / ESP32 code files are available on GitHub.</p>
-      <ul id="code-files" class="file-list">
-        <li><a href="https://github.com/xiaoming12gh/Twenty2/blob/main/ece5-github-site/code/ESP32Potentiometer_Code.ino" target="_blank" rel="noopener">ESP32Potentiometer_Code.ino</a></li>
-        <li><a href="https://github.com/xiaoming12gh/Twenty2/blob/main/ece5-github-site/code/ESP32Photoresistor_Code.ino" target="_blank" rel="noopener">ESP32Photoresistor_Code.ino</a></li>
-      </ul>
-      <p class="small"><a href="https://github.com/xiaoming12gh/Twenty2/tree/main/ece5-github-site/code" target="_blank" rel="noopener">Browse all code files</a></p>
-    </section>
-
-    <section id="checklist">
-      <h2>Additional Materials - Submission Checklist</h2>
-      <p class="small">Use this list for our final check. The sections above are placeholders until we add the actual material.</p>
-      <ul>
-        <li>Team number, team name, member names</li>
-        <li>Robot prototyping and assembly</li>
-        <li>Final robot photos with annotated features</li>
-        <li>PID explanation, chosen values and tuning for each track</li>
-        <li>Optional code modifications</li>
-        <li>Week 10 poster</li>
-        <li>Drag Race time/rank; Freq Sweep distance/time/rank; Loop count/rank</li>
-        <li>Competition video (at least one track)</li>
-        <li>Competition-day picture of all team members</li>
-        <li>4-6 sentence reflection</li>
-        <li>Test all website links in a private browser window</li>
-      </ul>
-    </section>
   </main>
 
   <footer>Team Twenty2 · UCSD ECE 5 · Fall 2026 · <a href="https://github.com/xiaoming12gh/Twenty2">GitHub</a></footer>
@@ -264,11 +199,10 @@
         loop: {"speed":"~80","p":"25","i":"0","d":"0.50","why":"A lower speed gives the robot more time to respond to curves. Moderate proportional and derivative gains are recommended for consistent turning, with integral action disabled to limit accumulated error."}
       },
       competition: {
-        drag: {time:"", rank:"12th"},
-        sweep: {distance:"", time:"", rank:"3rd"},
-        loop: {loops:"", rank:"7th"}
+        drag: {time:"18.84 s", rank:"12th"},
+        sweep: {distance:"6.25", time:"1 min 2 s", rank:"3rd"},
+        loop: {loops:"15.29", rank:"7th"}
       },
-      modifications: "",
       reflection: [
         "Throughout the week, we reprinted the chassis to make it significantly lighter.",
         "However, we wish we had modified the code further and tested the robot on different tracks.",
@@ -329,41 +263,6 @@
       if (team && !byId("team-photo").querySelector("img")) byId("team-photo").replaceWith(makePhoto(team,"Team picture - competition day"));
       return photos;
     }
-    function challengeNumber(name) {
-      const m = name.match(/(?:^|[^a-z0-9])(?:challenge|ch)[ _-]*([1-4])(?=$|[^0-9])/i);
-      return m ? Number(m[1]) : null;
-    }
-    async function loadPresentations() {
-      const data = await files("docs"); if (!data) return;
-      for (let n=1; n<=4; n++) {
-        const presentations = data.filter(f => /\.(ppt|pptx|pdf)$/i.test(f.name) && challengeNumber(f.name) === n);
-        if (!presentations.length) continue;
-        const slot = byId("ppt-" + n); slot.replaceChildren(); slot.classList.remove("placeholder");
-        const ul = document.createElement("ul"); ul.className = "file-list";
-        presentations.forEach(file => {
-          const li = document.createElement("li");
-          const type = /\.pdf$/i.test(file.name) ? "PDF" : "PowerPoint";
-          li.append(createLink(file, type + ": " + file.name));
-          ul.append(li);
-        });
-        slot.append(ul);
-      }
-      const poster = data.find(f => /poster/i.test(f.name) && /\.(pdf|pptx?|png|jpe?g)$/i.test(f.name));
-      if (poster && !byId("poster").querySelector("img")) {
-        const slot = byId("poster"); slot.classList.remove("placeholder"); slot.replaceChildren();
-        slot.append(createLink(poster, "View Week 10 poster: " + poster.name));
-      }
-    }
-    async function loadCode() {
-      const data = await files("code"); if (!data) return;
-      const codeFiles = data.filter(f => !f.name.startsWith("ADD_") && /\.(ino|cpp|c|h|hpp|py|m|txt)$/i.test(f.name));
-      if (!codeFiles.length) return;
-      const list = byId("code-files"); list.replaceChildren();
-      codeFiles.forEach(file => {
-        const li = document.createElement("li"); li.append(createLink(file, file.name));
-        list.append(li);
-      });
-    }
     async function loadVideos() {
       const data = await files("videos");
       const playable = data ? data.filter(f => /\.(mp4|webm|ogg)$/i.test(f.name)) : [];
@@ -408,16 +307,13 @@
         row.forEach(value => {const td=document.createElement("td");td.textContent=value;result.append(td);});
         scoreRows.append(result);
       });
-      if (RESULTS.modifications) byId("modification-text").textContent = RESULTS.modifications;
       if (RESULTS.reflection.length >= 4 && RESULTS.reflection.length <= 6) {
         const box = byId("reflection"); box.classList.remove("placeholder"); box.replaceChildren();
         const p = document.createElement("p"); p.textContent = RESULTS.reflection.join(" "); box.append(p);
       }
     }
     fillResults();
-    loadPresentations();
     loadPhotos();
-    loadCode();
     loadVideos();
   </script>
 </body>
