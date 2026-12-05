@@ -112,8 +112,8 @@
       <h2>3. Final Competition Robot</h2>
       <p>Our final competition robot uses photoresistors for line sensing, an ESP32 for control, an L298N motor driver, and two DC motors.</p>
       <figure id="final-robot" class="photo" style="max-width:820px;margin:12px auto;">
-        <a href="ece5-github-site/images/final_robot.jpg" target="_blank" rel="noopener noreferrer"><img src="ece5-github-site/images/final_robot.jpg" alt="Twenty2 final competition robot" loading="lazy" style="width:100%;height:auto;object-fit:contain;"></a>
-        <figcaption>Twenty2 final competition robot · <a href="ece5-github-site/images/final_robot.jpg" target="_blank" rel="noopener noreferrer">View full-size photo</a></figcaption>
+        <a href="ece5-github-site/images/final_robot_annotated.png" target="_blank" rel="noopener noreferrer"><img src="ece5-github-site/images/final_robot_annotated.png" alt="Twenty2 final competition robot with labeled components and arrows" loading="lazy" style="width:100%;height:auto;object-fit:contain;"></a>
+        <figcaption>Twenty2 final competition robot — annotated features · <a href="ece5-github-site/images/final_robot_annotated.png" target="_blank" rel="noopener noreferrer">View full-size photo</a></figcaption>
       </figure>
     </section>
 
@@ -246,10 +246,10 @@
       const data = await files("images"); if (!data) return;
       const photos = data.filter(f => /\.(png|jpg|jpeg|webp|gif)$/i.test(f.name));
       if (!photos.length) return;
-      const finalPhoto = photos.find(f => /final[-_ ]?robot|annotated[-_ ]?robot/i.test(f.name));
+      const finalPhoto = photos.find(f => /final[-_ ]?robot.*annotated|annotated[-_ ]?robot/i.test(f.name)) || photos.find(f => /final[-_ ]?robot/i.test(f.name));
       const team = photos.find(f => /team[-_ ]?photo|group[-_ ]?photo|team[-_ ]?picture/i.test(f.name));
       const assembly = photos.filter(f => /assembly|chassis|assembled/i.test(f.name) && f !== finalPhoto && f !== team);
-      const prototypes = photos.filter(f => f !== finalPhoto && f !== team && !assembly.includes(f) && !/poster/i.test(f.name));
+      const prototypes = photos.filter(f => !/final[-_ ]?robot|annotated[-_ ]?robot/i.test(f.name) && f !== team && !assembly.includes(f) && !/poster/i.test(f.name));
       const gallery = byId("gallery"); gallery.replaceChildren();
       prototypes.forEach(file => gallery.append(makePhoto(file)));
       if (!prototypes.length) gallery.textContent = "Prototyping photos: not uploaded yet.";
