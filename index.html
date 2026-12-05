@@ -127,11 +127,11 @@
         <thead><tr><th>Track</th><th>Speed</th><th>P</th><th>I</th><th>D</th><th>Why we chose these values / how we adjusted them</th></tr></thead>
         <tbody id="pid-values">
           <tr><td>Drag Race</td><td>150</td><td>15</td><td>0</td><td>0.30</td><td>Straight-line racing prioritizes high speed and small steering corrections. A lower proportional gain and a modest derivative term are recommended to reduce unnecessary oscillation.</td></tr>
-          <tr><td>Freq Sweep</td><td>TBD</td><td>30</td><td>0</td><td>0.60</td><td>Frequent changes in curvature call for a stronger turning response and derivative damping. A moderate speed is recommended to leave steering headroom.</td></tr>
+          <tr><td>Freq Sweep</td><td>~70</td><td>30</td><td>Small (nonzero)</td><td>0.60</td><td>We used a lower speed of about 70 to navigate frequent changes in curvature and a small amount of integral action. Stronger proportional and derivative gains are recommended for responsive steering and reduced overshoot.</td></tr>
           <tr><td>Loop</td><td>~80</td><td>25</td><td>0</td><td>0.50</td><td>A lower speed gives the robot more time to respond to curves. Moderate proportional and derivative gains are recommended for consistent turning, with integral action disabled to limit accumulated error.</td></tr>
         </tbody>
       </table></div>
-      <p class="small">Speed values are team-reported settings; the exact PWM definition and Frequency Sweep speed have not been confirmed. P, I and D are recommended controller gains pending confirmation against the competition settings. In the uploaded starter-based code, gains are scaled from the potentiometer readings (P × 1, I × 0.001, D × 0.01).</p>
+      <p class="small">Speed values are team-reported settings; the exact PWM definition has not been confirmed. Numerical PID gains are tuning recommendations pending confirmation against the competition settings. For Frequency Sweep, the team reported using a small nonzero integral gain; its exact value was not recorded. In the uploaded starter-based code, gains are scaled from the potentiometer readings (P × 1, I × 0.001, D × 0.01).</p>
     </section>
 
     <section id="modifications">
@@ -154,13 +154,13 @@
 
     <section id="competition">
       <h2>7. Competition Scores and Rankings</h2>
-      <p>Final results will be entered after competition day. The table includes all measurements requested by the professor.</p>
+      <p>Our competition rankings are shown below. Times, distance and loop count will be added when confirmed.</p>
       <div class="scroll"><table>
         <thead><tr><th>Track</th><th>Distance</th><th>Time</th><th>Number of Loops</th><th>Rank</th></tr></thead>
         <tbody id="competition-results">
-          <tr><td>Drag Race</td><td>—</td><td>TBD</td><td>—</td><td>TBD</td></tr>
-          <tr><td>Freq Sweep</td><td>TBD</td><td>TBD</td><td>—</td><td>TBD</td></tr>
-          <tr><td>Loop</td><td>—</td><td>—</td><td>TBD</td><td>TBD</td></tr>
+          <tr><td>Drag Race</td><td>—</td><td>TBD</td><td>—</td><td>12th</td></tr>
+          <tr><td>Freq Sweep</td><td>TBD</td><td>TBD</td><td>—</td><td>3rd</td></tr>
+          <tr><td>Loop</td><td>—</td><td>—</td><td>TBD</td><td>7th</td></tr>
         </tbody>
       </table></div>
     </section>
@@ -186,8 +186,7 @@
 
     <section id="reflection-section">
       <h2>10. Final Reflection (4-6 Sentences)</h2>
-      <p>After competition, we will describe the improvements made during the last week, and improvements we wish we had made if more time were available.</p>
-      <div id="reflection" class="placeholder">Final reflection: to be written by our team (4-6 sentences).</div>
+      <div id="reflection" class="block"><p>Throughout the week, we reprinted the chassis to make it significantly lighter. However, we wish we had modified the code further and tested the robot on different tracks. Specifically, it would have been helpful to have a drag race setting that allowed the robot to run at maximum speed with a smaller margin for line detection. Besides these improvements, it would have been helpful to change how the robot reacts when it loses the line. For example, it could briefly maintain its previous steering action after losing the line to help navigate acute turns.</p></div>
     </section>
 
     <section id="accessibility">
@@ -261,16 +260,22 @@
       teamNumber: "",
       pid: {
         drag: {"speed":"150","p":"15","i":"0","d":"0.30","why":"Straight-line racing prioritizes high speed and small steering corrections. A lower proportional gain and a modest derivative term are recommended to reduce unnecessary oscillation."},
-        sweep: {"speed":"TBD","p":"30","i":"0","d":"0.60","why":"Frequent changes in curvature call for a stronger turning response and derivative damping. A moderate speed is recommended to leave steering headroom."},
+        sweep: {"speed":"~70","p":"30","i":"Small (nonzero)","d":"0.60","why":"We used a lower speed of about 70 to navigate frequent changes in curvature and a small amount of integral action. Stronger proportional and derivative gains are recommended for responsive steering and reduced overshoot."},
         loop: {"speed":"~80","p":"25","i":"0","d":"0.50","why":"A lower speed gives the robot more time to respond to curves. Moderate proportional and derivative gains are recommended for consistent turning, with integral action disabled to limit accumulated error."}
       },
       competition: {
-        drag: {time:"", rank:""},
-        sweep: {distance:"", time:"", rank:""},
-        loop: {loops:"", rank:""}
+        drag: {time:"", rank:"12th"},
+        sweep: {distance:"", time:"", rank:"3rd"},
+        loop: {loops:"", rank:"7th"}
       },
       modifications: "",
-      reflection: [],
+      reflection: [
+        "Throughout the week, we reprinted the chassis to make it significantly lighter.",
+        "However, we wish we had modified the code further and tested the robot on different tracks.",
+        "Specifically, it would have been helpful to have a drag race setting that allowed the robot to run at maximum speed with a smaller margin for line detection.",
+        "Besides these improvements, it would have been helpful to change how the robot reacts when it loses the line.",
+        "For example, it could briefly maintain its previous steering action after losing the line to help navigate acute turns."
+      ],
       youtubeEmbedUrl: ""
     };
 
@@ -406,9 +411,7 @@
       if (RESULTS.modifications) byId("modification-text").textContent = RESULTS.modifications;
       if (RESULTS.reflection.length >= 4 && RESULTS.reflection.length <= 6) {
         const box = byId("reflection"); box.classList.remove("placeholder"); box.replaceChildren();
-        RESULTS.reflection.forEach(sentence => {
-          const p = document.createElement("p"); p.textContent = sentence; box.append(p);
-        });
+        const p = document.createElement("p"); p.textContent = RESULTS.reflection.join(" "); box.append(p);
       }
     }
     fillResults();
